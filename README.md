@@ -70,4 +70,6 @@ in React is needed.
 2. In GitHub, open **Settings → Pages**.
 3. Set **Build and deployment** to **GitHub Actions**.
 4. The workflow uses the repository owner and repository name automatically.
+   An owner site named `<owner>.github.io` is deployed at `/`; other project
+   repositories are deployed at `/<repository>/`.
 5. Replace demo content and add the real assets before publishing.
