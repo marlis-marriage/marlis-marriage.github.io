@@ -1,0 +1,18 @@
+.hero { min-height: 470px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 24px; position: relative; }
+.heroMark { font-family: Georgia, serif; font-size: clamp(76px, 16vw, 180px); line-height: .8; letter-spacing: -.09em; color: rgba(154, 90, 64, .08); position: absolute; inset: 48% auto auto 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+.eyebrow { color: #9a5a40; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
+.hero h1 { font-family: Georgia, serif; font-size: clamp(48px, 8vw, 88px); line-height: 1; margin: 18px 0; position: relative; }
+.intro { max-width: 620px; font-size: clamp(18px, 3vw, 23px); color: #665b53; }
+.primaryButton { margin-top: 18px; background: #9a5a40; color: white; border-radius: 999px; padding: 14px 22px; font-weight: 700; }
+.primaryButton:hover { color: white; background: #7d4633; }
+.memoryGrid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1180px; margin: 20px auto 90px; padding: 0 24px; gap: 16px; }
+.memoryCard { min-height: 230px; border: 1px solid #e4d8cf; border-radius: 18px; padding: 26px; color: inherit; background: #fffaf6; display: flex; flex-direction: column; }
+.memoryCard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 14px 40px rgba(95, 61, 43, .08); }
+.memoryCard h2 { font-family: Georgia, serif; margin: auto 0 8px; }
+.memoryCard p { color: #75685f; }
+.cardNumber { color: #b89a88; font-size: 12px; }
+.preview { max-width: 1180px; margin: 0 auto 100px; padding: 0 24px; }
+.recipePreview { display: block; border-top: 1px solid #dcd1c8; border-bottom: 1px solid #dcd1c8; padding: 24px 0; color: inherit; }
+.recipePreview h2 { font-family: Georgia, serif; }
+.recipePreview span { color: #9a5a40; }
+@media (max-width: 700px) { .memoryGrid { grid-template-columns: 1fr; } .hero { min-height: 420px; } }

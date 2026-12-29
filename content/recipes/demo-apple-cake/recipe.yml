@@ -1,0 +1,10 @@
+id: demo-apple-cake
+collection: wedding
+originalLanguage: de
+category: dessert
+title:
+  de: Demo-Apfelkuchen
+  sk: Ukážkový jablkový koláč
+contributors:
+  - id: demo-guest
+    relationship: contributed_by

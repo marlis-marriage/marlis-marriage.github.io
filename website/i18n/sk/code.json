@@ -1,0 +1,20 @@
+{
+  "theme.ErrorPageContent.title": {
+    "message": "Na tejto stránke sa stala chyba."
+  },
+  "theme.NotFound.title": {
+    "message": "Stránka sa nenašla"
+  },
+  "theme.NotFound.p1": {
+    "message": "Nepodarilo sa nájsť požadovanú stránku."
+  },
+  "theme.BackToTopButton.buttonAriaLabel": {
+    "message": "Naspäť hore"
+  },
+  "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
+    "message": "Späť"
+  },
+  "theme.common.skipToMainContent": {
+    "message": "Prejsť na hlavný obsah"
+  }
+}

@@ -1,0 +1,7 @@
+# Private source assets must never be published or committed.
+.DO_NO_SHARE_CONTENT/
+
+# Docusaurus build output and dependencies.
+website/node_modules/
+website/build/
+website/.docusaurus/

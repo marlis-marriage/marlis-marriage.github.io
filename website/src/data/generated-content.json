@@ -1,0 +1,63 @@
+{
+  "collections": [
+    {
+      "id": "family",
+      "title": {
+        "de": "Familienrezepte",
+        "sk": "Rodinné recepty"
+      },
+      "description": {
+        "de": "Lieblingsrezepte und Geschichten aus der Familie.",
+        "sk": "Obľúbené recepty a príbehy z rodiny."
+      }
+    },
+    {
+      "id": "wedding",
+      "title": {
+        "de": "Hochzeitsrezepte",
+        "sk": "Svadobné recepty"
+      },
+      "description": {
+        "de": "Rezepte und Erinnerungen aus unserer Hochzeit.",
+        "sk": "Recepty a spomienky z našej svadby."
+      }
+    }
+  ],
+  "contributors": [
+    {
+      "id": "demo-guest",
+      "displayName": "Demo-Gast",
+      "type": "person",
+      "avatar": "avatar.svg"
+    },
+    {
+      "id": "grace",
+      "displayName": "Grace",
+      "type": "pet",
+      "species": "dog",
+      "avatar": "avatar.svg"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "demo-apple-cake",
+      "collection": "wedding",
+      "originalLanguage": "de",
+      "category": "dessert",
+      "title": {
+        "de": "Demo-Apfelkuchen",
+        "sk": "Ukážkový jablkový koláč"
+      },
+      "contributors": [
+        {
+          "id": "demo-guest",
+          "relationship": "contributed_by"
+        }
+      ],
+      "content": {
+        "de": "# Demo-Apfelkuchen\r\n\r\n## Zutaten\r\n- 3 Äpfel\r\n- 200 g Mehl\r\n- 100 g Zucker\r\n- 100 g Butter\r\n- 2 Eier\r\n\r\n## Zubereitung\r\n1. Die Äpfel waschen und in dünne Scheiben schneiden.\r\n2. Mehl, Zucker, Butter und Eier zu einem Teig verkneten.\r\n3. Die Äpfel auf dem Teig verteilen und bei 180 °C etwa 35 Minuten backen.\r\n\r\n## Persönliche Notiz\r\nDieses Rezept ist ausschließlich ein Demo-Eintrag und kein echtes Hochzeitsrezept.\r\n",
+        "sk": "# Ukážkový jablkový koláč\r\n\r\n## Ingrediencie\r\n- 3 jablká\r\n- 200 g múky\r\n- 100 g cukru\r\n- 100 g masla\r\n- 2 vajcia\r\n\r\n## Príprava\r\n1. Jablká umyte a nakrájate na tenké kolieska.\r\n2. Z múky, cukru, masla a vajec vytvorte cesto.\r\n3. Jablká rozložte na cesto a pečte pri 180 °C približne 35 minút.\r\n\r\n## Osobná poznámka\r\nToto je iba ukážkový záznam, nie skutočný svadobný recept.\r\n"
+      }
+    }
+  ]
+}
