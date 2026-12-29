@@ -1,24 +1,25 @@
-# Neue handgeschriebenes Rezept digitalisieren
+# Digitize a handwritten recipe
 
-Arbeite die bereitgestellten Fotos des handgeschriebenen Rezepts sorgfältig durch.
+Carefully process the provided photographs of the handwritten recipe.
 
-## Regeln
-- Erfinde niemals Zutaten, Mengen, Einheiten oder Arbeitsschritte.
-- Markiere unleserliche Stellen als `[UNLESERLICH - PRÜFUNG NÖTIG]`.
-- Bewahre die originale Bedeutung und den persönlichen Stil.
-- Erstelle deutsche und slowakische Übersetzungen als separate Dateien.
-- Niemals eine unbestätigte KI-Transkription veröffentlichen.
-- Verwende keine Nachnamen oder Kontaktdaten.
-- Behalte die Original-Handschrift unter `content/recipes/<id>/original.jpg`.
+## Rules
+- Never invent ingredients, quantities, units, or preparation steps.
+- Mark unclear passages as `[UNCLEAR - REVIEW REQUIRED]`.
+- Preserve the original meaning and personal style.
+- Create German and Slovak versions in separate files.
+- Never publish an AI transcription or translation without human review.
+- Do not use surnames or contact information.
+- Preserve the original handwritten image under `content/recipes/<id>/original.jpg`.
+- Do not publish private images without explicit approval.
 
-## Dateien
+## Files
 1. `content/recipes/<id>/recipe.yml`
 2. `content/recipes/<id>/de.md`
 3. `content/recipes/<id>/sk.md`
-4. Optional optimiertes Bild unter `original.webp`
+4. An optional optimized image, `original.webp`
 
-## Verifikation
-- Stable, eindeutige ID wählen.
-- Sammlung und Contributors prüfen.
-- Übersetzungen inhaltlich mit der Person abgleichen.
-- `npm run generate:content`, `npm run typecheck` und `npm run build` ausführen.
+## Verification
+- Choose a stable, unique ID.
+- Check collection and contributor references.
+- Have the transcription and translation reviewed by a person.
+- Run `npm run generate:content`, `npm run typecheck`, and `npm run build`.

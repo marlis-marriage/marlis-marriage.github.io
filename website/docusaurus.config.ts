@@ -35,7 +35,24 @@ const config: Config = {
     locales: ['de', 'sk'],
   },
 
-  plugins: ['./plugins/recipe-routes.cjs'],
+  plugins: [
+    './plugins/recipe-routes.cjs',
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        createRedirects(existingPath: string) {
+          const routes: Record<string, string> = {
+            story: 'geschichte',
+            recipes: 'rezepte',
+            guests: 'gaeste',
+            family: 'familie',
+          };
+          const match = existingPath.match(/^\/(story|recipes|guests|family)(\/.*)?$/);
+          return match ? `/${routes[match[1]]}${match[2] ?? ''}` : undefined;
+        },
+      },
+    ],
+  ],
 
   presets: [
     [
@@ -54,7 +71,8 @@ const config: Config = {
     // Replace with your project's social card
     image: 'img/docusaurus-social-card.jpg',
     colorMode: {
-      respectPrefersColorScheme: true,
+      defaultMode: 'light',
+      disableSwitch: true,
     },
     navbar: {
       title: 'GSTFT',
@@ -64,10 +82,10 @@ const config: Config = {
       },
       items: [
         {to: '/', label: 'Startseite', position: 'left'},
-        {to: '/geschichte', label: 'Unsere Geschichte', position: 'left'},
-        {to: '/rezepte', label: 'Rezepte', position: 'left'},
-        {to: '/gaeste', label: 'Unsere Gäste', position: 'left'},
-        {to: '/familie', label: 'Unsere Familie', position: 'right'},
+        {to: '/story', label: 'Unsere Geschichte', position: 'left'},
+        {to: '/recipes', label: 'Rezepte', position: 'left'},
+        {to: '/guests', label: 'Unsere Gäste', position: 'left'},
+        {to: '/family', label: 'Unsere Familie', position: 'right'},
         {type: 'localeDropdown', position: 'right'},
       ],
     },

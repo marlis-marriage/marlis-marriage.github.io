@@ -30,6 +30,7 @@ cd website
 npm run generate:content
 npm run typecheck
 npm run build
+npm test
 npm run test:links
 npm run serve
 ```
@@ -52,6 +53,35 @@ npm run serve
 
 Use `.github/prompts/add-recipe.prompt.md` as the recipe digitization guide.
 
+## Wedding poster and portraits
+
+The private files in `.DO_NO_SHARE_CONTENT/` remain private. The gallery shows a
+placeholder until a poster is explicitly approved for publication. To use an
+approved, unchanged image, place it under `website/static/img/` and set `image`
+in `content/gallery/wedding.yml` to its URL, for example
+`/img/wedding-poster.jpg`. Any file placed in `website/static/` will be public.
+
+Open `website/tools/poster-editor.html` locally in a browser. Select the local
+poster and optionally load `website/src/data/generated-content.json` to select
+a contributor. Draw a rectangle around one portrait, adjust its percentage
+values if needed, and copy the YAML into that person's `contributor.yml`:
+
+```yaml
+portrait:
+  x: 10
+  y: 20
+  width: 8
+  height: 12
+```
+
+These are illustrative coordinates only; measure each real portrait. Do not
+add coordinates to empty outlines. The editor runs locally and is not included
+in the production website. Re-run content generation and the build after editing.
+
+For an approved handwritten recipe image, place the image under
+`website/static/img/` and set `originalImage: /img/<filename>` in that recipe's
+`recipe.yml`. The image and all other files in the static directory are public.
+
 Add a `contributors` list to `recipe.yml` to connect a recipe with people or pets:
 
 ```yaml
@@ -73,3 +103,6 @@ in React is needed.
    An owner site named `<owner>.github.io` is deployed at `/`; other project
    repositories are deployed at `/<repository>/`.
 5. Replace demo content and add the real assets before publishing.
+
+The site uses English URL paths. Previously published German paths redirect to
+their English equivalents in both locales, including recipe and guest pages.

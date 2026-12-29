@@ -20,11 +20,11 @@ export default function FamilyPage(): ReactNode {
           {content.contributors.filter((item) => item.type === 'pet').map((pet) => (
             <article className={styles.familyCard} id={`contributor-${pet.id}`} key={pet.id}>
               <div className={styles.petPortrait} aria-hidden="true">♡</div>
-              <h2><Link to={`/gaeste/${pet.id}`}>{pet.displayName}</Link></h2>
+              <h2><Link to={`/guests/${pet.id}`}>{pet.displayName}</Link></h2>
               <p>{sk ? 'Spomienka na rodinného člena.' : 'Eine Erinnerung an ein Familienmitglied.'}</p>
               {recipesForContributor(pet.id).map((recipe) => (
                 <p key={recipe.id}>
-                  <Link to={`/rezepte/${recipe.id}`}>{recipe.title[sk ? 'sk' : 'de']}</Link>
+                  <Link to={`/recipes/${recipe.id}`}>{recipe.title[sk ? 'sk' : 'de']}</Link>
                 </p>
               ))}
             </article>

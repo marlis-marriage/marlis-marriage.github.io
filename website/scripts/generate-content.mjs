@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import YAML from 'yaml';
+import {validatePortrait} from './portrait-validation.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -30,6 +31,27 @@ const contributors = listDirs(path.join(contentRoot, 'contributors')).map((dir) 
   return readYml(path.join(base, 'contributor.yml'));
 });
 
+const gallery = readYml(path.join(contentRoot, 'gallery', 'wedding.yml'));
+if (!gallery || !gallery.alt?.de || !gallery.alt?.sk) {
+  throw new Error('Wedding gallery requires German and Slovak alt text');
+}
+const staticRoot = path.join(root, 'website', 'static');
+function validatePublicImage(image, description) {
+  if (image == null) return;
+  if (typeof image !== 'string' || !/^\/img\/[a-zA-Z0-9._/-]+\.(?:jpg|jpeg|png|webp)$/i.test(image)
+    || image.split('/').includes('..')) {
+    throw new Error(`Invalid public image path for ${description}`);
+  }
+  const file = path.join(staticRoot, image.slice(1));
+  if (!fs.existsSync(file)) throw new Error(`Missing public image for ${description}: ${image}`);
+  const resolvedRoot = fs.realpathSync(staticRoot);
+  const resolvedFile = fs.realpathSync(file);
+  if (!resolvedFile.startsWith(`${resolvedRoot}${path.sep}`)) {
+    throw new Error(`Image for ${description} must be inside website/static`);
+  }
+}
+validatePublicImage(gallery.image, 'wedding gallery');
+
 const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const contributorIds = new Set();
 for (const contributor of contributors) {
@@ -37,12 +59,14 @@ for (const contributor of contributors) {
     throw new Error(`Invalid or duplicate contributor id: ${contributor.id}`);
   }
   contributorIds.add(contributor.id);
+  validatePortrait(contributor.portrait, contributor.id);
 }
 const recipeIds = new Set();
 const recipeCollectionIds = new Set(collections.map((item) => item.id));
 const recipes = listDirs(path.join(contentRoot, 'recipes')).map((dir) => {
   const base = path.join(contentRoot, 'recipes', dir);
   const metadata = readYml(path.join(base, 'recipe.yml'));
+  validatePublicImage(metadata.originalImage, `recipe ${metadata.id}`);
 
   if (!metadata.id || !validId.test(metadata.id)) throw new Error(`Recipe in ${dir} has invalid id: ${metadata.id}`);
   if (recipeIds.has(metadata.id)) throw new Error(`Duplicate recipe id: ${metadata.id}`);
@@ -77,5 +101,5 @@ const recipes = listDirs(path.join(contentRoot, 'recipes')).map((dir) => {
 });
 
 fs.mkdirSync(path.dirname(outputFile), {recursive: true});
-fs.writeFileSync(outputFile, `${JSON.stringify({collections, contributors, recipes}, null, 2)}\n`);
+fs.writeFileSync(outputFile, `${JSON.stringify({collections, contributors, recipes, gallery}, null, 2)}\n`);
 console.log(`Generated content for ${recipes.length} demo/real recipe(s).`);

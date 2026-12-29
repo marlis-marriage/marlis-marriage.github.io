@@ -1,6 +1,7 @@
 # GSTFT Project Instructions
 
 - Primary languages: German and Slovak.
+- Use English for URLs, code, and other technical material; keep user-facing content localized.
 - Keep personal content outside React components.
 - Collection, contributor, and recipe metadata belongs in `content/`.
 - Docusaurus is only presentation and deployment infrastructure.

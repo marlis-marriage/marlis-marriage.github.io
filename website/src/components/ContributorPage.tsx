@@ -1,15 +1,14 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import {contributors, recipesForContributor} from '@site/src/data/content';
+import ContributorAvatar from './ContributorAvatar';
 import styles from '@site/src/pages/content-pages.module.css';
 
 export default function ContributorPage({routeContributor}: {routeContributor: {id: string}}): ReactNode {
   const {i18n} = useDocusaurusContext();
   const locale = i18n.currentLocale === 'sk' ? 'sk' : 'de';
-  const avatar = useBaseUrl('/img/demo-guest-avatar.svg');
   const contributor = contributors.find((item) => item.id === routeContributor.id);
   if (!contributor) throw new Error(`Unknown contributor: ${routeContributor.id}`);
   const relatedRecipes = recipesForContributor(contributor.id);
@@ -19,7 +18,7 @@ export default function ContributorPage({routeContributor}: {routeContributor: {
       <main className={styles.page}>
         <article className={styles.contributorDetail}>
           {contributor.type === 'person' ? (
-            <img className={styles.guestPortraitImage} src={avatar} alt={locale === 'sk' ? 'Ukážkový avatar hosťa' : 'DEMO-Platzhalteravatar für einen Gast'} />
+            <ContributorAvatar person={contributor} locale={locale} />
           ) : (
             <div className={styles.petPortrait} aria-hidden="true">♡</div>
           )}
@@ -29,7 +28,7 @@ export default function ContributorPage({routeContributor}: {routeContributor: {
           {relatedRecipes.length ? (
             <ul className={styles.relatedRecipes}>
               {relatedRecipes.map((recipe) => (
-                <li key={recipe.id}><Link to={`/rezepte/${recipe.id}`}>{recipe.title[locale]}</Link></li>
+                <li key={recipe.id}><Link to={`/recipes/${recipe.id}`}>{recipe.title[locale]}</Link></li>
               ))}
             </ul>
           ) : (

@@ -22,7 +22,7 @@ export default function RecipesPage(): ReactNode {
         </div>
         <div className={styles.recipeGrid}>
           {content.recipes.map((recipe) => (
-            <Link key={recipe.id} className={styles.recipeCard} to={`/rezepte/${recipe.id}`}>
+            <Link key={recipe.id} className={styles.recipeCard} to={`/recipes/${recipe.id}`}>
               <span>{recipe.category}</span>
               <h2>{recipe.title[locale]}</h2>
               <p>{sk ? 'Recept si pozrieť' : 'Rezept ansehen'} →</p>

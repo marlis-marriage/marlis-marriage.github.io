@@ -21,8 +21,8 @@ export default function StoryPage(): ReactNode {
           <h2>{sk ? 'Naša pieseň' : 'Unser Song'}</h2>
           <audio controls preload="metadata">
             <source src={songUrl} type="audio/mpeg" />
+            {sk ? 'Váš prehliadač nepodporuje prehrávanie zvuku.' : 'Dein Browser unterstützt keine Audiowiedergabe.'}
           </audio>
-          <p>{sk ? 'MP3 sa pridá, keď bude dostupné.' : 'Die MP3-Datei wird ergänzt, sobald sie bereitliegt.'}</p>
         </section>
       </main>
     </Layout>

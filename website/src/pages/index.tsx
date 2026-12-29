@@ -1,79 +1,64 @@
 import type {ReactNode} from 'react';
 import Link from '@docusaurus/Link';
-import Layout from '@theme/Layout';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import content from '@site/src/data/generated-content.json';
+import Layout from '@theme/Layout';
+import {gallery} from '@site/src/data/content';
 import styles from './index.module.css';
-
-const copy = {
-  de: {
-    eyebrow: 'Unsere Hochzeit & Familie',
-    title: 'Momente, die bleiben',
-    intro: 'Rezepte, Zeichnungen und Geschichten aus einer Reise, die mit einem Swipe begann.',
-    story: 'Unsere Geschichte hören',
-    recipes: 'Hochzeitsrezepte',
-    guests: 'Unsere Gäste',
-    family: 'Unsere Familie',
-  },
-  sk: {
-    eyebrow: 'Naša svadba a rodina',
-    title: 'Okamihy, ktoré ostávajú',
-    intro: 'Recepty, kresby a príbehy z jednej cesty, ktorá sa začala potiahnutím prsta.',
-    story: 'Počuť náš príbeh',
-    recipes: 'Svadobné recepty',
-    guests: 'Naši hostia',
-    family: 'Naša rodina',
-  },
-};
 
 export default function Home(): ReactNode {
   const {i18n} = useDocusaurusContext();
   const locale = i18n.currentLocale === 'sk' ? 'sk' : 'de';
-  const text = copy[locale];
+  const sk = locale === 'sk';
+  const posterUrl = useBaseUrl(gallery.image || '/img/demo-guest-avatar.svg');
+  const title = sk ? 'Okamihy, ktoré ostávajú' : 'Momente, die bleiben';
+  const intro = sk
+    ? 'Recepty, kresby a príbehy z jednej cesty, ktorá sa začala potiahnutím prsta.'
+    : 'Rezepte, Zeichnungen und Geschichten aus einer Reise, die mit einem Swipe begann.';
 
   return (
-    <Layout title={text.title} description={text.intro}>
+    <Layout title={title} description={intro}>
       <main>
         <section className={styles.hero}>
-          <div className={styles.heroMark} aria-hidden="true">GSTFT</div>
-          <p className={styles.eyebrow}>{text.eyebrow}</p>
-          <h1>{text.title}</h1>
-          <p className={styles.intro}>{text.intro}</p>
-          <Link className={styles.primaryButton} to="/geschichte">{text.story}</Link>
+          <div className={styles.heroInner}>
+            <p className={styles.identity}>GSTFT</p>
+            <p className={styles.motto}>God Save the Fucking Tinder!</p>
+            <h1>{title}</h1>
+            <p className={styles.intro}>{intro}</p>
+            <Link className={styles.primaryButton} to="/story">{sk ? 'Náš príbeh a pieseň' : 'Unsere Geschichte & unser Song'} <span aria-hidden="true">→</span></Link>
+          </div>
         </section>
 
-        <section className={styles.memoryGrid} aria-label={text.recipes}>
-          <Link className={styles.memoryCard} to="/rezepte">
-            <span className={styles.cardNumber}>01</span>
-            <h2>{text.recipes}</h2>
-            <p>{locale === 'de' ? 'Handgeschrieben, digital bewahrt.' : 'Napísané rukou, zachované digitálne.'}</p>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link className={styles.memoryCard} to="/gaeste">
-            <span className={styles.cardNumber}>02</span>
-            <h2>{text.guests}</h2>
-            <p>{locale === 'de' ? 'Zeichnungen voller Persönlichkeit.' : 'Kresby plné osobitosti.'}</p>
-            <span aria-hidden="true">→</span>
-          </Link>
-          <Link className={styles.memoryCard} to="/familie">
-            <span className={styles.cardNumber}>03</span>
-            <h2>{text.family}</h2>
-            <p>{locale === 'de' ? 'Menschen, Tiere und gemeinsame Erinnerungen.' : 'Ľudia, zvieratá a spoločné spomienky.'}</p>
-            <span aria-hidden="true">→</span>
+        <section className={styles.feature}>
+          <div className={styles.featureText}>
+            <p className={styles.eyebrow}>01 / {sk ? 'Naši hostia' : 'Unsere Gäste'}</p>
+            <h2>{sk ? 'Tváre našej svadby' : 'Die Gesichter unserer Hochzeit'}</h2>
+            <p>{sk ? 'Ručne kreslené portréty a spomienky našich hostí.' : 'Handgezeichnete Porträts und Erinnerungen unserer Gäste.'}</p>
+            <Link className={styles.textLink} to="/guests">{sk ? 'Otvoriť galériu' : 'Galerie entdecken'} →</Link>
+          </div>
+          <Link to="/guests" className={styles.posterPreview}>
+            {gallery.image ? (
+              <img src={posterUrl} alt={gallery.alt[locale]} loading="lazy" />
+            ) : (
+              <span>{sk ? 'Svadobný plagát · zástupné miesto' : 'Hochzeitsplakat · Platzhalter'}</span>
+            )}
           </Link>
         </section>
 
-        {content.recipes.length > 0 && (
-          <section className={styles.preview}>
-            <p className={styles.eyebrow}>{locale === 'de' ? 'Demo-Inhalte' : 'Ukážkové obsahy'}</p>
-            {content.recipes.map((recipe) => (
-              <Link key={recipe.id} className={styles.recipePreview} to={`/rezepte/${recipe.id}`}>
-                <span>{recipe.category}</span>
-                <h2>{recipe.title[locale]}</h2>
-              </Link>
-            ))}
-          </section>
-        )}
+        <section className={styles.memoryGrid}>
+          <Link className={styles.memoryCard} to="/recipes">
+            <span className={styles.cardNumber}>02 / {sk ? 'Recepty' : 'Rezepte'}</span>
+            <h2>{sk ? 'Chute a spomienky' : 'Rezepte voller Erinnerungen'}</h2>
+            <p>{sk ? 'Napísané rukou, zachované digitálne.' : 'Handgeschrieben, digital bewahrt.'}</p>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link className={styles.memoryCard} to="/family">
+            <span className={styles.cardNumber}>03 / {sk ? 'Rodina' : 'Familie'}</span>
+            <h2>{sk ? 'Naša rodina' : 'Unsere Familie'}</h2>
+            <p>{sk ? 'Ľudia, zvieratá a spoločné spomienky.' : 'Menschen, Tiere und gemeinsame Erinnerungen.'}</p>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </section>
       </main>
     </Layout>
   );

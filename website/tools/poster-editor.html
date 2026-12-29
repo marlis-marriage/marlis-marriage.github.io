@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSTFT – local portrait editor</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; color: #17373d; background: #f6f1e7; max-width: 1000px; margin: auto; padding: 1.5rem; }
+    label { display: block; margin: 1rem 0; }
+    input, select, button, textarea { font: inherit; }
+    .canvas { position: relative; display: inline-block; line-height: 0; max-width: 100%; touch-action: none; }
+    .canvas img { max-width: 100%; height: auto; }
+    .selection { position: absolute; border: 2px solid #244c52; background: rgba(36, 76, 82, .15); pointer-events: none; }
+    .fields { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .fields input { width: 6rem; }
+    textarea { display: block; width: min(100%, 30rem); height: 9rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <h1>Local portrait editor</h1>
+  <p>All files stay on this device. The poster is not uploaded. Copy the generated coordinates into the appropriate contributor.yml file.</p>
+  <label>Select poster <input id="image" type="file" accept="image/*"></label>
+  <label>Optional: load website/src/data/generated-content.json <input id="data" type="file" accept=".json,application/json"></label>
+  <label>Contributor <select id="person"><option value="">Load content data first</option></select></label>
+  <p id="status" role="status"></p>
+  <p>Draw a rectangle on the image, then adjust the values if needed.</p>
+  <div id="canvas" class="canvas" hidden>
+    <img id="poster" alt="Locally selected poster" draggable="false">
+    <div id="selection" class="selection" hidden></div>
+  </div>
+  <div class="fields">
+    <label>X % <input id="x" type="number" min="0" max="100" step="0.01"></label>
+    <label>Y % <input id="y" type="number" min="0" max="100" step="0.01"></label>
+    <label>Width % <input id="width" type="number" min="0.01" max="100" step="0.01"></label>
+    <label>Height % <input id="height" type="number" min="0.01" max="100" step="0.01"></label>
+  </div>
+  <label>YAML to copy <textarea id="output" readonly></textarea></label>
+  <script>
+    const imageInput = document.getElementById('image');
+    const dataInput = document.getElementById('data');
+    const canvas = document.getElementById('canvas');
+    const poster = document.getElementById('poster');
+    const selection = document.getElementById('selection');
+    const person = document.getElementById('person');
+    const status = document.getElementById('status');
+    const output = document.getElementById('output');
+    const fields = Object.fromEntries(['x', 'y', 'width', 'height'].map(key => [key, document.getElementById(key)]));
+    let start = null;
+    let imageUrl = null;
+
+    imageInput.addEventListener('change', () => {
+      if (!imageInput.files.length) return;
+      if (imageUrl) URL.revokeObjectURL(imageUrl);
+      imageUrl = URL.createObjectURL(imageInput.files[0]);
+      poster.src = imageUrl;
+      canvas.hidden = false;
+      selection.hidden = true;
+      output.value = '';
+    });
+    poster.addEventListener('error', () => { status.textContent = 'The image could not be opened.'; });
+    dataInput.addEventListener('change', async () => {
+      if (!dataInput.files.length) return;
+      try {
+        const data = JSON.parse(await dataInput.files[0].text());
+        if (!Array.isArray(data.contributors)) throw new Error('contributors is missing');
+        person.replaceChildren(new Option('Select a contributor', ''));
+        data.contributors.filter(item => item.type === 'person').forEach(item => person.add(new Option(item.displayName, item.id)));
+        status.textContent = 'Contributors loaded.';
+      } catch {
+        status.textContent = 'The content data could not be read.';
+      }
+    });
+    function point(event) {
+      const rect = poster.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(100, (event.clientX - rect.left) / rect.width * 100)),
+        y: Math.max(0, Math.min(100, (event.clientY - rect.top) / rect.height * 100)),
+      };
+    }
+    function update() {
+      const values = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, Number(field.value)]));
+      if (Object.values(fields).some(field => field.value === '') || values.x < 0 || values.y < 0
+        || values.width <= 0 || values.height <= 0 || values.x + values.width > 100 || values.y + values.height > 100) {
+        selection.hidden = true;
+        output.value = '';
+        return;
+      }
+      Object.assign(selection.style, {left: `${values.x}%`, top: `${values.y}%`, width: `${values.width}%`, height: `${values.height}%`});
+      selection.hidden = false;
+      output.value = `${person.value ? '# ' + person.value + '\n' : ''}portrait:\n  x: ${values.x}\n  y: ${values.y}\n  width: ${values.width}\n  height: ${values.height}\n`;
+    }
+    canvas.addEventListener('pointerdown', event => {
+      event.preventDefault();
+      start = point(event);
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!start) return;
+      const end = point(event);
+      fields.x.value = Math.min(start.x, end.x).toFixed(2);
+      fields.y.value = Math.min(start.y, end.y).toFixed(2);
+      fields.width.value = Math.abs(start.x - end.x).toFixed(2);
+      fields.height.value = Math.abs(start.y - end.y).toFixed(2);
+      update();
+    });
+    canvas.addEventListener('pointerup', () => { start = null; });
+    canvas.addEventListener('pointercancel', () => { start = null; });
+    Object.values(fields).forEach(field => field.addEventListener('input', update));
+    person.addEventListener('change', update);
+  </script>
+</body>
+</html>

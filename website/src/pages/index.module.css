@@ -1,18 +1,21 @@
-.hero { min-height: 470px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 80px 24px; position: relative; }
-.heroMark { font-family: Georgia, serif; font-size: clamp(76px, 16vw, 180px); line-height: .8; letter-spacing: -.09em; color: rgba(154, 90, 64, .08); position: absolute; inset: 48% auto auto 50%; transform: translate(-50%, -50%); white-space: nowrap; }
-.eyebrow { color: #9a5a40; text-transform: uppercase; letter-spacing: .18em; font-size: 12px; font-weight: 800; }
-.hero h1 { font-family: Georgia, serif; font-size: clamp(48px, 8vw, 88px); line-height: 1; margin: 18px 0; position: relative; }
-.intro { max-width: 620px; font-size: clamp(18px, 3vw, 23px); color: #665b53; }
-.primaryButton { margin-top: 18px; background: #9a5a40; color: white; border-radius: 999px; padding: 14px 22px; font-weight: 700; }
-.primaryButton:hover { color: white; background: #7d4633; }
-.memoryGrid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1180px; margin: 20px auto 90px; padding: 0 24px; gap: 16px; }
-.memoryCard { min-height: 230px; border: 1px solid #e4d8cf; border-radius: 18px; padding: 26px; color: inherit; background: #fffaf6; display: flex; flex-direction: column; }
-.memoryCard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 14px 40px rgba(95, 61, 43, .08); }
-.memoryCard h2 { font-family: Georgia, serif; margin: auto 0 8px; }
-.memoryCard p { color: #75685f; }
-.cardNumber { color: #b89a88; font-size: 12px; }
-.preview { max-width: 1180px; margin: 0 auto 100px; padding: 0 24px; }
-.recipePreview { display: block; border-top: 1px solid #dcd1c8; border-bottom: 1px solid #dcd1c8; padding: 24px 0; color: inherit; }
-.recipePreview h2 { font-family: Georgia, serif; }
-.recipePreview span { color: #9a5a40; }
-@media (max-width: 700px) { .memoryGrid { grid-template-columns: 1fr; } .hero { min-height: 420px; } }
+.hero { background: var(--gstft-petrol); color: var(--gstft-cream); padding: clamp(5rem, 12vw, 9rem) 1.5rem; }
+.heroInner { max-width: 1050px; margin: auto; text-align: center; }
+.identity { font: 1.4rem Georgia, serif; letter-spacing: .3em; margin: 0 0 .4rem; }
+.motto { font-size: .75rem; letter-spacing: .13em; text-transform: uppercase; color: var(--gstft-sand); }
+.hero h1 { font: normal clamp(3rem, 8vw, 6.3rem)/1.04 Georgia, serif; margin: 2rem auto; color: var(--gstft-cream); }
+.intro { max-width: 39rem; margin: 0 auto 2.5rem; font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--gstft-cream); }
+.primaryButton { display: inline-block; padding: .9rem 1.5rem; border: 1px solid var(--gstft-sand); color: var(--gstft-dark); background: var(--gstft-cream); font-weight: 700; }
+.primaryButton:hover { color: var(--gstft-dark); background: #fff; text-decoration: none; }
+.feature { max-width: 1150px; margin: auto; padding: clamp(4rem, 9vw, 7rem) 1.5rem; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+.eyebrow, .cardNumber { color: var(--gstft-petrol); text-transform: uppercase; letter-spacing: .16em; font-weight: 700; font-size: .75rem; }
+.feature h2, .memoryCard h2 { font: normal clamp(2rem, 4vw, 3.2rem)/1.1 Georgia, serif; color: var(--gstft-dark); }
+.featureText p:not(.eyebrow), .memoryCard p { color: var(--gstft-muted); }
+.textLink { font-weight: 700; text-decoration: underline; text-underline-offset: .3rem; }
+.posterPreview { display: grid; place-items: center; min-height: 300px; padding: 1rem; background: var(--gstft-paper); border: 1px solid var(--gstft-sand); text-align: center; }
+.posterPreview img { width: 100%; height: auto; }
+.posterPreview span { max-width: 16rem; font: 1.6rem Georgia, serif; color: var(--gstft-petrol); }
+.memoryGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; max-width: 1100px; margin: 0 auto 7rem; border: 1px solid var(--gstft-sand); background: var(--gstft-sand); }
+.memoryCard { min-height: 250px; padding: clamp(2rem, 5vw, 3rem); color: var(--gstft-dark); background: var(--gstft-paper); }
+.memoryCard:hover { color: var(--gstft-dark); background: #fff; text-decoration: none; }
+.memoryCard h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin: 2rem 0 1rem; }
+@media (max-width: 700px) { .feature, .memoryGrid { grid-template-columns: 1fr; } .memoryGrid { margin: 0 1.5rem 4rem; } .posterPreview { min-height: 220px; } }

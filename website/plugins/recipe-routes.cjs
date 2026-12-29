@@ -20,7 +20,7 @@ module.exports = function recipeRoutes(context) {
       for (const id of content.recipes) {
         const recipe = await actions.createData(`recipe-${id}.json`, JSON.stringify({id}));
         actions.addRoute({
-          path: `${context.baseUrl}rezepte/${id}`,
+          path: `${context.baseUrl}recipes/${id}`,
           component: '@site/src/components/RecipePage.tsx',
           exact: true,
           modules: {routeRecipe: recipe},
@@ -29,7 +29,7 @@ module.exports = function recipeRoutes(context) {
       for (const id of content.contributors) {
         const contributor = await actions.createData(`contributor-${id}.json`, JSON.stringify({id}));
         actions.addRoute({
-          path: `${context.baseUrl}gaeste/${id}`,
+          path: `${context.baseUrl}guests/${id}`,
           component: '@site/src/components/ContributorPage.tsx',
           exact: true,
           modules: {routeContributor: contributor},
