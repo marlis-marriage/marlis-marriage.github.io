@@ -14,6 +14,15 @@
   "theme.navbar.mobileSidebarSecondaryMenu.backButtonLabel": {
     "message": "Späť"
   },
+  "theme.navbar.mobileLanguageDropdown.label": {
+    "message": "Jazyky"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.expandAriaLabel": {
+    "message": "Rozbaliť ponuku"
+  },
+  "theme.navbar.mobileDropdown.collapseButton.collapseAriaLabel": {
+    "message": "Zbaliť ponuku"
+  },
   "theme.common.skipToMainContent": {
     "message": "Prejsť na hlavný obsah"
   }

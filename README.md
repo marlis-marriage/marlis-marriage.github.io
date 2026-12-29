@@ -23,6 +23,12 @@ npm install
 npm start
 ```
 
+The development server serves one locale at a time: German by default, or
+Slovak with `npm start -- --locale sk`. Switching between locales requires the
+production preview below. Stop the development server before building: both
+commands use the same generated files, so building while it is running can
+leave it serving the wrong locale. Restart the development server after a build.
+
 ## Validate and build
 
 ```powers
@@ -34,6 +40,9 @@ npm test
 npm run test:links
 npm run serve
 ```
+
+The production preview serves both locales and supports testing the language
+switcher. Stop any other server using port 3000 before running `npm run serve`.
 
 ## Content
 
