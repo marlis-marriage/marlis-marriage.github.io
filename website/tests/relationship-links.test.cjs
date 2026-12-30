@@ -35,7 +35,8 @@ for (const [locale, prefix, label, title] of [
     const localeDir = locale === 'sk' ? 'sk' : '';
     const routes = [
       ['geschichte', 'story'],
-      ['familie', 'family'],
+      ['familie', 'guests'],
+      ['family', 'guests'],
       ['gaeste', 'guests'],
       ['rezepte', 'recipes'],
       ['gaeste/demo-guest', 'guests/demo-guest'],
@@ -53,5 +54,17 @@ for (const [locale, prefix, label, title] of [
     assert.ok(guests.includes(locale === 'sk' ? 'Zoznam hostí' : 'Alle Gäste'));
     assert.ok(!guests.includes('type=search'));
     assert.ok(!guests.includes('type="search"'));
+  });
+
+  test(`${locale}: pets appear in the guest list and use contributor portraits`, {
+    skip: !content.contributors.some((contributor) => contributor.id === 'grace'),
+  }, () => {
+    const localeDir = locale === 'sk' ? 'sk' : '';
+    const guests = fs.readFileSync(path.join(root, localeDir, 'guests', 'index.html'), 'utf8');
+    const grace = fs.readFileSync(path.join(root, localeDir, 'guests', 'grace', 'index.html'), 'utf8');
+    assert.ok(guests.includes(`href=${base}${prefix}/guests/grace>Grace</a>`));
+    if (!content.gallery.image || !content.contributors.find((contributor) => contributor.id === 'grace').portrait) {
+      assert.ok(grace.includes(locale === 'sk' ? 'Ukážkový avatar' : 'DEMO-Platzhalteravatar'));
+    }
   });
 }

@@ -52,12 +52,6 @@ export default function Home(): ReactNode {
             <p>{sk ? 'Napísané rukou, zachované digitálne.' : 'Handgeschrieben, digital bewahrt.'}</p>
             <span aria-hidden="true">→</span>
           </Link>
-          <Link className={styles.memoryCard} to="/family">
-            <span className={styles.cardNumber}>03 / {sk ? 'Rodina' : 'Familie'}</span>
-            <h2>{sk ? 'Naša rodina' : 'Unsere Familie'}</h2>
-            <p>{sk ? 'Ľudia, zvieratá a spoločné spomienky.' : 'Menschen, Tiere und gemeinsame Erinnerungen.'}</p>
-            <span aria-hidden="true">→</span>
-          </Link>
         </section>
       </main>
     </Layout>

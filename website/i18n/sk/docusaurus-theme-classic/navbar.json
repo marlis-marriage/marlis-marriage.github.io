@@ -3,6 +3,5 @@
   "item.label.Startseite": {"message": "Domov"},
   "item.label.Unsere Geschichte": {"message": "Náš príbeh"},
   "item.label.Rezepte": {"message": "Recepty"},
-  "item.label.Unsere Gäste": {"message": "Naši hostia"},
-  "item.label.Unsere Familie": {"message": "Naša rodina"}
+  "item.label.Unsere Gäste": {"message": "Naši hostia"}
 }

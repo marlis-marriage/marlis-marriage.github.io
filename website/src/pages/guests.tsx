@@ -9,7 +9,6 @@ import styles from './content-pages.module.css';
 export default function GuestsPage(): ReactNode {
   const {i18n} = useDocusaurusContext();
   const locale = i18n.currentLocale === 'sk' ? 'sk' : 'de';
-  const people = contributors.filter((person) => person.type === 'person');
 
   return (
     <Layout title={locale === 'sk' ? 'Naši hostia' : 'Unsere Gäste'}>
@@ -22,7 +21,7 @@ export default function GuestsPage(): ReactNode {
         <section className={styles.contributorList}>
           <h2>{locale === 'sk' ? 'Zoznam hostí' : 'Alle Gäste'}</h2>
           <ul>
-            {people.map((person) => (
+            {contributors.map((person) => (
               <li key={person.id}>
                 <Link to={`/guests/${person.id}`}>{person.displayName}</Link>
                 {person.id.startsWith('demo-') && ' · DEMO'}

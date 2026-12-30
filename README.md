@@ -86,6 +86,8 @@ portrait:
 These are illustrative coordinates only; measure each real portrait. Do not
 add coordinates to empty outlines. The editor runs locally and is not included
 in the production website. Re-run content generation and the build after editing.
+People and pets are listed together as guests and can both have poster portraits
+and associated recipes.
 
 For an approved handwritten recipe image, place the image under
 `website/static/img/` and set `originalImage: /img/<filename>` in that recipe's
@@ -115,3 +117,4 @@ in React is needed.
 
 The site uses English URL paths. Previously published German paths redirect to
 their English equivalents in both locales, including recipe and guest pages.
+The former family pages redirect to the guest list.

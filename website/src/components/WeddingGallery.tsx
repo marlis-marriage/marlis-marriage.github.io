@@ -27,7 +27,7 @@ export default function WeddingGallery({locale}: {locale: Locale}): ReactNode {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const posterUrl = useBaseUrl(gallery.image || '/img/demo-guest-avatar.svg');
   const text = labels[locale];
-  const people = contributors.filter((person) => person.type === 'person' && person.portrait);
+  const people = contributors.filter((person) => person.portrait);
   const selected = people.find((person) => person.id === selectedId);
 
   if (!gallery.image) {

@@ -17,11 +17,7 @@ export default function ContributorPage({routeContributor}: {routeContributor: {
     <Layout title={contributor.displayName}>
       <main className={styles.page}>
         <article className={styles.contributorDetail}>
-          {contributor.type === 'person' ? (
-            <ContributorAvatar person={contributor} locale={locale} />
-          ) : (
-            <div className={styles.petPortrait} aria-hidden="true">♡</div>
-          )}
+          <ContributorAvatar person={contributor} locale={locale} />
           <h1>{contributor.displayName}</h1>
           {contributor.id.startsWith('demo-') && <p>DEMO</p>}
           <h2>{locale === 'sk' ? 'Súvisiace recepty' : 'Zugehörige Rezepte'}</h2>

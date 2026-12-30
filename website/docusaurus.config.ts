@@ -45,9 +45,9 @@ const config: Config = {
             story: 'geschichte',
             recipes: 'rezepte',
             guests: 'gaeste',
-            family: 'familie',
           };
-          const match = existingPath.match(/^\/(story|recipes|guests|family)(\/.*)?$/);
+          if (existingPath === '/guests') return ['/gaeste', '/family', '/familie'];
+          const match = existingPath.match(/^\/(story|recipes|guests)(\/.*)?$/);
           return match ? `/${routes[match[1]]}${match[2] ?? ''}` : undefined;
         },
       },
@@ -85,7 +85,6 @@ const config: Config = {
         {to: '/story', label: 'Unsere Geschichte', position: 'left'},
         {to: '/recipes', label: 'Rezepte', position: 'left'},
         {to: '/guests', label: 'Unsere Gäste', position: 'left'},
-        {to: '/family', label: 'Unsere Familie', position: 'right'},
         {type: 'localeDropdown', position: 'right'},
       ],
     },
